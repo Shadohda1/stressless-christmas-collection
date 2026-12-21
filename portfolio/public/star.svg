@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2=".74" y2="1"><stop stop-color="#fffcd6"/><stop offset=".47" stop-color="#ffd889"/><stop offset="1" stop-color="#c59142"/></linearGradient>
+<g id="point"><path d="M40 1Q43 21 51 29L40 40 29 29Q37 21 40 1" fill="url(#metal)"/><path d="M40 1Q43 21 51 29L40 40" fill="#c28b3f"/><path d="M53 21 66 14 59 27 49 31Z" fill="#ffedbf"/></g>
+</defs>
+<use href="#point"/><use href="#point" transform="rotate(90 40 40)"/><use href="#point" transform="rotate(180 40 40)"/><use href="#point" transform="rotate(270 40 40)"/>
+<circle cx="40" cy="40" r="12.6" fill="#0c352d"/><circle cx="40" cy="40" r="8" fill="url(#metal)"/>
+</svg>

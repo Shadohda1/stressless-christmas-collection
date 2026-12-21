@@ -1,0 +1,42 @@
+import { createServer } from 'node:http';
+import { readdirSync, readFileSync } from 'node:fs';
+
+const port = Number(process.env.PORT || 4180);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid PORT');
+const types = {
+  html: 'text/html', css: 'text/css', mjs: 'text/javascript', js: 'text/javascript',
+  webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png'
+};
+
+// Take an immutable snapshot at startup. Serve only flat public assets, never links.
+const root = new URL('./public/', import.meta.url);
+const assets = new Map();
+for (const f of readdirSync(root, {withFileTypes: true}).sort((a,b) => a.name.localeCompare(b.name))) {
+  if (!f.isFile() || !/^[a-zA-Z0-9_-]+\.[a-z]+$/.test(f.name)) continue;
+  const type = types[f.name.split('.')[1]];
+  if (!type) continue;
+  const bytes = readFileSync(new URL(f.name, root));
+  assets.set('/'+f.name, { type, bytes });
+}
+const hosts = new Set(['127.0.0.1:'+port,'localhost:'+port]);
+const policy = [
+  "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' blob: data:",
+  "font-src 'self'", "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'",
+  "frame-ancestors 'none'", "form-action 'none'", "base-uri 'none'", "object-src 'none'"
+].join('; ');
+const server = createServer((req, res) => {
+  res.setHeader('Content-Security-Policy',policy);
+  res.setHeader('Referrer-Policy','no-referrer');
+  res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=(), payment=()');
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Cross-Origin-Resource-Policy','same-origin');
+  res.setHeader('Cache-Control','no-cache');
+  if (!hosts.has(req.headers.host)) return res.writeHead(403).end();
+  if (!['GET','HEAD'].includes(req.method)) return res.writeHead(405,{Allow:'GET, HEAD'}).end();
+  const route = req.url.split('?')[0];
+  const file = assets.get(route === '/' ? '/index.html' : route);
+  if (!file) return res.writeHead(404).end();
+  res.setHeader('Content-Type',file.type + (file.type === 'image/png' ? '' : '; charset=utf-8'));
+  res.writeHead(200).end(req.method === 'HEAD' ? undefined : file.bytes);
+});
+server.listen(port, '127.0.0.1', () => console.log('StressLess · http://127.0.0.1:'+port+'/'));

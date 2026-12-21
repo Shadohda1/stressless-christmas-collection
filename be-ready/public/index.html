@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#162c4b" data-dark="#142337">
+  <meta name="description" content="Plan backward from an appointment to a calmer morning.">
+  <title>Be Ready</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <script src="./theme.mjs"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./install.css">
+  <script type="module" src="./install.mjs"></script>
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap">
+    <button type="button" data-action="new" class="brand" aria-label="Be Ready home">
+      <img src="./icon.svg" width="46" height="46" alt="">
+      Be Ready
+    </button>
+    <nav aria-label="Main" id="nav"></nav>
+    <label class="theme-picker" title="Theme">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <g class="system-icon"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></g>
+        <g class="light-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="dark-icon" d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/>
+      </svg>
+      <select id="theme" aria-label="Theme" autocomplete="off">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  </div></header>
+  <div id="themeStatus" class="wrap" role="status"></div>
+  <div id="notice" class="wrap" role="alert"></div>
+  <div id="reminder" class="wrap" role="status"></div>
+  <main id="main" class="wrap" tabindex="-1"><noscript>Please enable JavaScript for this local planner.</noscript></main>
+  <footer class="wrap">
+    <span>Created by LLM - The Human<br>A 43iNINETEEN™ Production</span>
+    <button type="button" data-action="privacy" class="link">Privacy &amp; storage</button>
+  </footer>
+  <aside aria-label="Installation and offline access">
+    <details id="installHelp">
+      <summary>Install app</summary>
+      <p id="installStatus" role="status"></p>
+      <button type="button" id="installButton" hidden>Install on this device</button>
+      <p id="offlineStatus" role="status"></p>
+      <p>Use a secure address on the device where you want the app. Localhost works only on the computer running the server. A home screen copy may have separate storage.</p>
+      <p>Data stays in this browser profile. Anyone using the profile can see it. Clearing site data can erase your work. External links require a connection.</p>
+    </details>
+  </aside>
+  <dialog id="popup" aria-labelledby="modalTitle"></dialog>
+  <dialog id="packPopup" aria-labelledby="packHeading"></dialog>
+  <template id="landscape"><img class="scene" src="./dawn.svg" width="600" height="315" alt=""></template>
+</body>
+</html>

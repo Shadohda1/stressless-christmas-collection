@@ -1,0 +1,161 @@
+/* Keep the native picker and touch target even when only the icon fits. */
+:root { color-scheme:light; --picker-line:#cfc4e4; --picker-hover:#efeafb }
+.theme-picker {
+  position:relative;
+  flex:none;
+  display:flex;
+  align-items:center;
+  color:var(--ink);
+  border-radius:24px;
+  box-shadow:inset 0 0 0 1px var(--picker-line);
+}
+.theme-picker:hover { background:var(--picker-hover) }
+.theme-picker svg {
+  position:absolute;
+  left:12px;
+  width:18px;
+  height:18px;
+  pointer-events:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.theme-picker::after {
+  content:"";
+  position:absolute;
+  top:calc(50% - 5px);
+  right:13px;
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 1.6px 1.6px 0;
+  transform:rotate(45deg);
+  pointer-events:none;
+}
+.theme-picker :is(.light-icon,.dark-icon),
+:is([data-theme="light"],[data-theme="dark"]) .system-icon { display:none }
+[data-theme="light"] .light-icon,[data-theme="dark"] .dark-icon { display:block }
+#theme {
+  appearance:none;
+  -webkit-appearance:none;
+  cursor:pointer;
+  width:calc(4.2em + 63px);
+  margin:0;
+  min-height:44px;
+  padding:0 26px 0 37px;
+  color:inherit;
+  background:transparent;
+  border:0;
+  border-radius:inherit;
+  font-size:.875rem;
+  font-weight:600;
+  line-height:1.3;
+}
+@media (pointer:coarse), (max-width:650px) {
+  #theme { font-size:max(16px,1rem) }
+}
+#theme option { background:var(--paper); color:var(--ink) }
+#themeStatus:not(:empty) { color:var(--muted); font-size:.9rem; padding-top:10px }
+@media (max-width:850px) {
+  #theme { width:44px; padding:0; opacity:0 }
+  .theme-picker::after { right:7px; width:5px; height:5px; top:calc(50% - 4px) }
+  .theme-picker svg { left:8px }
+  .theme-picker:focus-within { outline:3px solid currentColor; outline-offset:2px }
+}
+@media (forced-colors:active) {
+  .theme-picker { outline:1px solid ButtonText }
+  .theme-picker:focus-within { outline:3px solid Highlight }
+}
+
+nav { flex-wrap:wrap; column-gap:clamp(16px,2.45vw,30px); row-gap:3px }
+nav .storage { min-height:44px; flex:none }
+@media (max-width:760px) {
+  nav .storage { width:44px }
+  nav { column-gap:12px }
+}
+@media (max-width:580px) {
+  nav { column-gap:7px; flex-wrap:nowrap }
+  nav .brand { flex:none }
+  nav .urgent-link { min-width:0; overflow-wrap:anywhere }
+}
+@media (max-width:380px) {
+  nav { column-gap:5px }
+  nav .brand img { width:30px; height:30px }
+}
+
+/* Aubergine sheets and lilac actions. Keep the gold hero and tracker intact. */
+:root[data-scheme=dark] {
+  color-scheme:dark;
+  --paper:#161120;
+  --sheet:#241d33;
+  --ink:#f8f2ff;
+  --muted:#c7bbd6;
+  --purple:#d4bbff;
+  --soft:#3b2c54;
+  --line:#473956;
+  --field:#9884b1;
+  --hover:#4b376d;
+  --danger:#ffadbd;
+  --success:#99e4bf;
+  --lift:0 10px 28px -15px #070211c9;
+  --picker-line:#62537c;
+  --picker-hover:var(--soft);
+  --install-ink:var(--purple);
+}
+[data-scheme=dark] body { background:radial-gradient(ellipse 85% 550px at 70% 0,#32214b,transparent) }
+[data-scheme=dark] header { background:#211932 }
+[data-scheme=dark] .skip { background:var(--sheet) }
+[data-scheme=dark] :focus-visible { outline-color:var(--purple) }
+[data-scheme=dark] .storage { background:var(--soft); color:#e0d2ff }
+[data-scheme=dark] nav .urgent-link,
+[data-scheme=dark] .danger,
+[data-scheme=dark] .error { color:var(--danger) }
+[data-scheme=dark] .error { background:#452637 }
+[data-scheme=dark] .choices button:hover,
+[data-scheme=dark] .row:hover { background:#302442 }
+[data-scheme=dark] .symbol { background:linear-gradient(145deg,#4e3a72,#382b54); color:#d8bfff }
+[data-scheme=dark] .choices button:nth-child(2) .symbol { background:linear-gradient(145deg,#204b46,#183834); color:#98e5d2 }
+[data-scheme=dark] .choices button:nth-child(3) .symbol { background:linear-gradient(145deg,#5e3b29,#44261d); color:#ffc397 }
+[data-scheme=dark] .choices button:nth-child(4) .symbol { background:linear-gradient(145deg,#293e67,#243152); color:#adccff }
+[data-scheme=dark] :is(.hero,.tracker) { box-shadow:inset 0 0 0 1px #775b9c80,0 14px 34px -18px #090116aa }
+[data-scheme=dark] dialog { box-shadow:0 24px 80px -20px #000c }
+[data-scheme=dark] dialog::backdrop { background:#090411bf }
+[data-scheme=dark] #status:not(:empty) { background:#ecdeff; color:#2c1947 }
+
+/* Keep urgent, verified, failed and pending states distinct. */
+[data-scheme=dark] .pill:not(.verified,.failed) { background:var(--soft); color:#dfceff }
+[data-scheme=dark] .pill.verified,
+[data-scheme=dark] .statement { background:#173a34; color:var(--success); border-color:#356759 }
+[data-scheme=dark] .statement b,
+[data-scheme=dark] .proof>span+span { color:var(--success) }
+[data-scheme=dark] .pill.failed { background:#4c2c21; color:#ffbe98 }
+[data-scheme=dark] .demo-banner,
+[data-scheme=dark] .warning,
+[data-scheme=dark] .focus .resolution.attention { background:#3e2e20; border-color:#785731; color:#ffdda7 }
+[data-scheme=dark] .demo-banner b::before { background:var(--gold) }
+[data-scheme=dark] article.form-sheet .eyebrow,
+[data-scheme=dark] .focus .resolution.attention .eyebrow,
+[data-scheme=dark] .due { color:var(--gold) }
+[data-scheme=dark] .timeline li:not(:last-child) { border-color:var(--picker-line) }
+[data-scheme=dark] .focus .resolution,
+[data-scheme=dark] .hint.context,
+[data-scheme=dark] blockquote { background:#352748; color:#eee5ff }
+[data-scheme=dark] .letter,
+[data-scheme=dark] #excerpt { background:linear-gradient(130deg,#362d39,#2c2531); color:#fff5e7; border-color:#66505a }
+[data-scheme=dark] .letter::first-line { color:var(--gold) }
+
+/* Form fields, confirmations and actions. */
+[data-scheme=dark] :is(input,select,textarea) { background:#171123; border-color:var(--field) }
+[data-scheme=dark] ::placeholder { color:#b4a7c2 }
+[data-scheme=dark] .check:has(input:required) { background:#342a40 }
+[data-scheme=dark] .passport-fields .check:has(:checked) { color:#ece0ff; border-color:#a789da }
+[data-scheme=dark] .secondary { border-color:#8268a8 }
+[data-scheme=dark] :is(.secondary,.chip,.guides a,.storage,.exit):hover { background:var(--hover) }
+[data-scheme=dark] .primary:where(:not(.hero *)) { background:linear-gradient(#d8c4ff,#c4a4fc); color:#281645 }
+[data-scheme=dark] .primary:where(:not(.hero *)):hover { background:#eddfff }
+[data-scheme=dark] .primary:is([data-go="done:delete"],[data-go="done:clear"]) { color:#35101c; background:#ffabbb }
+[data-scheme=dark] .primary:is([data-go="done:delete"],[data-go="done:clear"]):hover { background:#ffced8 }
+[data-scheme=dark] #installHelp[open] { border-color:var(--line); background:var(--sheet) }
+[data-scheme=dark] #installHelp button { color:#281645 }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271944" data-dark="#211932">
+  <title>Reclaim · Personal customer advocacy</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./theme.mjs"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./install.css">
+  <script type="module" src="./install.mjs"></script>
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <button class="brand" data-go="home" aria-label="Reclaim home"><img src="./icon.svg" alt="">Reclaim</button>
+    <button data-go="home" class="case-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 11h18"/></svg>My cases</button>
+    <button data-go="urgent" class="urgent-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM12 8v5m0 3v.1"/></svg>Card emergency</button>
+    <button data-go="privacy" class="storage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg><span id="storage-label">On this device</span></button>
+    <label class="theme-picker" title="Theme">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <g class="system-icon"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></g>
+        <g class="light-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="dark-icon" d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/>
+      </svg>
+      <select id="theme" aria-label="Theme" autocomplete="off">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  </nav></header>
+  <div id="themeStatus" class="wrap" role="status"></div>
+  <aside class="wrap" id="warning"></aside>
+  <main tabindex="-1" class="wrap" id="main"><noscript>Please enable JavaScript to use your local casebook.</noscript></main>
+  <footer class="wrap">
+    <span>Created by LLM - The Human<br>A 43iNINETEEN™ Production</span>
+    <button data-go="privacy">Privacy &amp; storage</button>
+  </footer>
+  <aside aria-label="Installation and offline access">
+    <details id="installHelp">
+      <summary>Install app</summary>
+      <p id="installStatus" role="status"></p>
+      <button type="button" id="installButton" hidden>Install on this device</button>
+      <p id="offlineStatus" role="status"></p>
+      <p>Use a secure address on the device where you want the app. Localhost works only on the computer running the server. A home screen copy may have separate storage.</p>
+      <p>Data stays in this browser profile. Anyone using the profile can see it. Clearing site data can erase your work. External links require a connection.</p>
+    </details>
+  </aside>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>

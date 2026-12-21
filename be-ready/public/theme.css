@@ -1,0 +1,172 @@
+/* Keep the native picker and touch target even when only the icon fits. */
+:root { color-scheme:light; --picker-line:#bdcbd8; --picker-hover:#e6eef3 }
+.theme-picker {
+  position:relative;
+  flex:none;
+  display:flex;
+  align-items:center;
+  color:var(--ink);
+  border-radius:24px;
+  box-shadow:inset 0 0 0 1px var(--picker-line);
+}
+.theme-picker:hover { background:var(--picker-hover) }
+.theme-picker svg {
+  position:absolute;
+  left:12px;
+  width:18px;
+  height:18px;
+  pointer-events:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.theme-picker::after {
+  content:"";
+  position:absolute;
+  top:calc(50% - 5px);
+  right:13px;
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 1.6px 1.6px 0;
+  transform:rotate(45deg);
+  pointer-events:none;
+}
+.theme-picker :is(.light-icon,.dark-icon),
+:is([data-theme="light"],[data-theme="dark"]) .system-icon { display:none }
+[data-theme="light"] .light-icon,[data-theme="dark"] .dark-icon { display:block }
+#theme {
+  appearance:none;
+  -webkit-appearance:none;
+  cursor:pointer;
+  width:calc(4.2em + 63px);
+  margin:0;
+  min-height:44px;
+  padding:0 26px 0 37px;
+  color:inherit;
+  background:transparent;
+  border:0;
+  border-radius:inherit;
+  font-size:.875rem;
+  font-weight:600;
+  line-height:1.3;
+}
+@media (pointer:coarse), (max-width:650px) {
+  #theme { font-size:max(16px,1rem) }
+}
+#theme option { background:var(--paper); color:var(--ink) }
+#themeStatus:not(:empty) { color:var(--muted); font-size:.9rem; padding-top:10px }
+@media (max-width:355px), (min-width:651px) and (max-width:850px) {
+  #theme { width:44px; padding:0; opacity:0 }
+  .theme-picker::after { right:7px; width:5px; height:5px; top:calc(50% - 4px) }
+  .theme-picker svg { left:8px }
+  .theme-picker:focus-within { outline:3px solid currentColor; outline-offset:2px }
+}
+@media (forced-colors:active) {
+  .theme-picker { outline:1px solid ButtonText }
+  .theme-picker:focus-within { outline:3px solid Highlight }
+}
+
+header .brand { margin-right:auto }
+header nav { flex-wrap:wrap }
+@media (max-width:650px) {
+  header .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.4rem }
+  header .brand { align-self:center }
+  header nav { grid-row:2; grid-column:1/-1 }
+}
+@media (max-width:355px) {
+  header .nav { padding-inline:.38rem }
+}
+
+/* Midnight sky, peach departure markers and cool blue controls. */
+:root[data-scheme=dark] {
+  color-scheme:dark;
+  --ink:#f1f5ff;
+  --muted:#b5c7da;
+  --paper:#0d1928;
+  --card:#17283c;
+  --line:#344960;
+  --field:#8199b0;
+  --sun:#ffb686;
+  --peach:#473027;
+  --forest:#9ce5cb;
+  --soft:#21364c;
+  --hover:#2a435d;
+  --sky:#acd7ff;
+  --shadow:0 12px 30px -17px #010a15bf;
+  --picker-line:#496785;
+  --picker-hover:var(--soft);
+  --install-ink:var(--sky);
+}
+[data-scheme=dark] body {
+  background:radial-gradient(ellipse 63% 650px at 92% 4%,#6a382a35,transparent),
+    radial-gradient(ellipse 82% 640px at 4% 0,#1e477467,transparent);
+}
+[data-scheme=dark] header { background:#142337; border-color:var(--line) }
+[data-scheme=dark] :is(footer,.sheet,.original,dialog) { border-color:var(--line) }
+[data-scheme=dark] :is(.skip,.round) { background:var(--soft) }
+[data-scheme=dark] :focus-visible,
+[data-scheme=dark] #travelResult:focus { outline-color:var(--sky) }
+[data-scheme=dark] .nav { color:var(--muted) }
+[data-scheme=dark] .nav[aria-current] { color:#dceeff; background:#284360 }
+[data-scheme=dark] .link { color:var(--sky) }
+[data-scheme=dark] .primary { background:linear-gradient(#badfff,#92c3f4); color:#0c2847 }
+[data-scheme=dark] .primary:hover { background:#d6ebff }
+[data-scheme=dark] #intake .secondary { background:var(--card) }
+[data-scheme=dark] :is(.nav,.round,.secondary):hover,
+[data-scheme=dark] #intake .secondary:hover { background:var(--hover) }
+[data-scheme=dark] .danger,
+[data-scheme=dark] #packStorage:not(:empty) { color:#ffada3 }
+[data-scheme=dark] :is(.warning,.impact.late,.simulation) { color:#ffdab7; background:var(--peach) }
+[data-scheme=dark] .section-title svg,
+[data-scheme=dark] .step.highlight::after { background:var(--peach) }
+[data-scheme=dark] #unresolved { color:#ffdab7 }
+[data-scheme=dark] .attention { color:var(--sun) }
+
+/* Preserve the landscape and identify the highlighted departure by color and weight. */
+[data-scheme=dark] :is(.sample,.summary) { box-shadow:0 16px 46px -12px #010a1580,0 0 0 1px var(--line) }
+[data-scheme=dark] .heroArt { background:#10253c }
+[data-scheme=dark] .sample-button { color:#ffdab7; background:#553728; border-color:#ae744c }
+[data-scheme=dark] .sample-button:hover { background:#72462d }
+[data-scheme=dark] .mini i,
+[data-scheme=dark] .step i { border-color:var(--sun) }
+[data-scheme=dark] .mini li:not(:last-child)::before,
+[data-scheme=dark] .step:has(+.step)::before,
+[data-scheme=dark] .day::after { background:#866553 }
+[data-scheme=dark] .mini li:nth-child(3) { color:var(--sun) }
+[data-scheme=dark] .mini li:nth-child(3) i,
+[data-scheme=dark] .step.highlight i { background:var(--sun); box-shadow:0 0 0 4px #ffb68629 }
+[data-scheme=dark] .step.highlight small { color:#ffdbbf }
+[data-scheme=dark] .timeline,
+[data-scheme=dark] .saved { background:linear-gradient(162deg,#362d32,var(--card) 11rem) }
+[data-scheme=dark] .timeline h2 svg { background:#53392f }
+[data-scheme=dark] .impact:not(.late),
+[data-scheme=dark] #count { background:#153b3d }
+[data-scheme=dark] .impact-times span { background:#020d1966 }
+
+/* Form fields, reminders and packing dialogs. */
+[data-scheme=dark] input:not([type=checkbox],[type=file]),
+[data-scheme=dark] textarea,
+[data-scheme=dark] select { background:#0e1d2f }
+[data-scheme=dark] #intake textarea { border-color:var(--field) }
+[data-scheme=dark] input:not([type=checkbox]):focus-visible,
+[data-scheme=dark] textarea:focus-visible,
+[data-scheme=dark] select:focus-visible { border-color:var(--sky); box-shadow:0 0 0 5px #abd7ff14 }
+[data-scheme=dark] ::placeholder,
+[data-scheme=dark] #intake textarea::placeholder { color:#a3b8cd }
+[data-scheme=dark] input[readonly]:not([type=checkbox],[type=file]),
+[data-scheme=dark] textarea[readonly],
+[data-scheme=dark] .optional-pack,
+[data-scheme=dark] #alertsStatus:not(:empty),
+[data-scheme=dark] #offline:not(:empty),
+[data-scheme=dark] #travelResult { background:var(--soft) }
+[data-scheme=dark] #departure .check + .check,
+[data-scheme=dark] #travelResult :is(td,th) { border-color:#445e77 }
+[data-scheme=dark] dialog { box-shadow:0 24px 90px -20px #010812cc }
+[data-scheme=dark] dialog::backdrop { background:#050e1dbf }
+[data-scheme=dark] .arrival .original,
+[data-scheme=dark] .arrival .original :is(p,pre) { color:var(--ink); background:#102235 }
+[data-scheme=dark] #installHelp[open] { border-color:var(--line); background:var(--card) }
+[data-scheme=dark] #installHelp button { color:#0c2847 }

@@ -1,0 +1,49 @@
+.directory {margin:clamp(24px,4vw,54px) auto;max-width:1040px}
+.directory h1 {margin:.25em 0 .15em;font-size:clamp(38px,5vw,62px);letter-spacing:-.04em}
+.directory .eyebrow,.ride .eyebrow {color:var(--green)}
+.directory h2 {font-size:1.45rem;line-height:1.15}
+.directory>p {color:var(--muted);font-size:1.05rem}
+.peopleActions,.birthdayInfo,.prompt,.choice,.exclusion {display:flex;align-items:center;gap:12px}
+.peopleActions {flex-wrap:wrap;gap:10px 16px;margin:16px 0 0}
+.peopleActions button {min-height:44px;overflow-wrap:anywhere}
+.savedGrid {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin:26px 0}
+.savedPerson {margin:0;display:flex;flex-direction:column;gap:14px}
+.savedPerson .person {display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.savedPerson,.prompt,.modalhead h2,.peopleActions,.ride,.birthdayInfo {min-width:0;overflow-wrap:anywhere}
+.savedPerson .peopleActions {margin-top:auto}
+.birthdayInfo {padding:12px 0;border-block:1px solid var(--border)}
+.birthdayInfo button {min-height:36px;text-align:left}
+.birthdayHelp p {margin:10px 0 14px;max-width:76ch;color:var(--muted)}
+.prompt {background:var(--cream);margin:16px 0 0;justify-content:space-between;flex-wrap:wrap}
+#birthdayAlerts:empty,.formError:empty {display:none}
+.prompt .peopleActions {margin:0}
+.choice {min-height:44px}
+.choice input {width:21px;height:21px;min-height:0;margin:0;flex:none}
+.ratingBrief,.rating {font-size:.88rem;margin:10px 0;color:var(--green)}
+.rating {border-block:1px solid var(--border);padding:0}
+.rating a {display:flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.rating p {color:var(--muted);line-height:1.55;padding-bottom:10px}
+.rating summary,.ride summary,.rideFilters summary {font-weight:600;cursor:pointer;line-height:1.55;padding:10px 0;color:var(--green)}
+.rideHead {display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:12px}
+.rideHead h3 {font-size:clamp(20px,3vw,24px);line-height:1.2;letter-spacing:-.03em;margin:5px 0}
+.rideHead strong {font-size:1.18rem}
+.rideHead figure {margin:0;border-radius:14px;background:#f0f5ee;padding:6px;text-align:center;color:#425c51}
+.rideHead figure img {width:100%;height:auto;display:block}
+.rideHead figcaption {font-size:11px;line-height:1.4}
+.ride {padding:14px 0 24px;margin:8px 0 16px;border-bottom:1px solid var(--border)}
+.ride p {margin:9px 0}
+.ride .caution {padding:12px 14px;border-radius:10px;background:var(--paper);color:var(--plum)}
+.ride .caution strong {display:block;margin:0}
+.ride .peopleActions {margin-top:8px}
+.ride .link,.exclusion .link {text-underline-offset:4px;line-height:1.6}
+.exclusion {align-items:flex-start;margin:18px 0}
+.exclusion img {background:#f0f5ee;border-radius:8px}
+.rideFilters {margin-bottom:14px}
+@media (max-width:540px) {
+  .mast .tab .icon {display:none}
+  .mast nav {gap:2px}
+  .rideHead {grid-template-columns:minmax(0,1fr) minmax(78px,26%)}
+  .exclusion {flex-direction:column}
+  .rating summary {font-size:.88rem}
+}
+@media (min-width:961px) and (max-width:1130px) { .mast nav {gap:16px} #privacy {margin-left:8px} }
